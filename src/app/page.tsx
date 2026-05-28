@@ -1,65 +1,198 @@
-import Image from "next/image";
+import Link from 'next/link'
+
+const CARDS = [
+  {
+    title: 'Attractions',
+    subtitle: 'Iconic landmarks & hidden gems',
+    href: '/attractions',
+    image: 'https://static.wixstatic.com/media/2810c7_9095436833da4643bab8b048eb5a8989~mv2.jpg/v1/fill/w_628,h_520,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/dylan-shaw-smUAKwMT8XA-unsplash%20(1).jpg',
+  },
+  {
+    title: 'Hotels',
+    subtitle: 'From boutique stays to luxury resorts',
+    href: '/hotels',
+    image: 'https://static.wixstatic.com/media/2810c7_9a0049e4cfa54087b8437a2192102c2d~mv2.webp/v1/fill/w_628,h_520,al_c,lg_1,q_80,enc_avif,quality_auto/3%E3%80%81Galway%20Heights%20Hotel(nuwara).webp',
+  },
+  {
+    title: 'Food',
+    subtitle: 'Local flavours worth the journey',
+    href: '/food',
+    image: 'https://static.wixstatic.com/media/2810c7_40212fa1ef674db4b2bc2b2e01c8f0c6~mv2.jpg/v1/fill/w_630,h_520,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ocean%20Bistro%20by%20Starbeans(galle)_edited.jpg',
+  },
+]
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div>
+      {/* ── Hero ───────────────────────────────────────────────── */}
+      <section style={{ position: 'relative', height: '620px', overflow: 'hidden' }}>
+        <img
+          src="https://static.wixstatic.com/media/2810c7_ceebfb4f77204497a8e84e0037a907b3~mv2.jpg/v1/fill/w_3420,h_950,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/2810c7_ceebfb4f77204497a8e84e0037a907b3~mv2.jpg"
+          alt="Sri Lanka landscape"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        {/* warm gradient overlay — dark at top and bottom, lighter in the middle */}
+        <div style={{
+          position: 'absolute', inset: 0,
+          background: 'linear-gradient(to bottom, rgba(20,10,5,0.55) 0%, rgba(20,10,5,0.3) 45%, rgba(20,10,5,0.65) 100%)',
+        }} />
+
+        <div style={{
+          position: 'relative', zIndex: 10,
+          display: 'flex', flexDirection: 'column', alignItems: 'center',
+          justifyContent: 'center', height: '100%',
+          textAlign: 'center', color: '#fff', padding: '0 24px', gap: '18px',
+        }}>
+          <p style={{
+            fontSize: '12px', letterSpacing: '0.2em', textTransform: 'uppercase',
+            opacity: 0.8, fontWeight: 500,
+          }}>
+            Discover the Pearl of the Indian Ocean
           </p>
+
+          <h1 style={{
+            fontFamily: 'var(--font-playfair)',
+            fontSize: 'clamp(2.8rem, 7vw, 5.5rem)',
+            fontWeight: 700, lineHeight: 1.1,
+            margin: 0,
+            textShadow: '0 2px 24px rgba(0,0,0,0.4)',
+          }}>
+            Sri Lanka Travel Guide
+          </h1>
+
+          {/* thin gold rule */}
+          <div style={{ width: '56px', height: '2px', background: 'var(--gold)', borderRadius: '2px' }} />
+
+          <p style={{
+            maxWidth: '560px', fontSize: 'clamp(0.95rem, 2vw, 1.1rem)',
+            lineHeight: 1.7, opacity: 0.9, fontWeight: 400, margin: 0,
+          }}>
+            From Majestic Mountains to breathtaking Beaches — find where to stay,
+            eat, and explore across Sri Lanka.
+          </p>
+
+          <Link href="/attractions" style={{
+            marginTop: '8px',
+            display: 'inline-block',
+            padding: '12px 28px',
+            background: 'var(--orange)',
+            color: '#fff',
+            borderRadius: '8px',
+            fontWeight: 600,
+            fontSize: '14px',
+            textDecoration: 'none',
+            letterSpacing: '0.02em',
+            transition: 'background 0.18s',
+          }}>
+            Start Exploring →
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* ── Intro ──────────────────────────────────────────────── */}
+      <section style={{
+        padding: '72px 24px',
+        textAlign: 'center',
+        background: '#fff',
+      }}>
+        {/* decorative rule */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', justifyContent: 'center', marginBottom: '28px' }}>
+          <div style={{ width: '40px', height: '1px', background: 'var(--border)' }} />
+          <span style={{ color: 'var(--orange)', fontSize: '20px' }}>✦</span>
+          <div style={{ width: '40px', height: '1px', background: 'var(--border)' }} />
         </div>
-      </main>
+
+        <p style={{
+          maxWidth: '680px', margin: '0 auto',
+          fontSize: '16px', lineHeight: 1.85,
+          color: 'var(--muted)', fontWeight: 400,
+        }}>
+          Welcome to our Sri Lanka Travel Guide! Explore top attractions,
+          restaurants, and hotels by city. Save your favourites, set your travel
+          dates, and instantly generate your personal visual itinerary.
+          Whether you&apos;re planning a full trip or simply gathering inspiration,
+          we make your journey effortless.
+        </p>
+      </section>
+
+      {/* ── Cards ──────────────────────────────────────────────── */}
+      <section style={{
+        padding: '0 24px 80px',
+        maxWidth: '1200px',
+        margin: '0 auto',
+      }}>
+        <h2 style={{
+          fontFamily: 'var(--font-playfair)',
+          fontSize: '2rem', fontWeight: 700,
+          color: 'var(--text)', marginBottom: '32px',
+          textAlign: 'center',
+        }}>
+          Where would you like to go?
+        </h2>
+
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '24px',
+        }}>
+          {CARDS.map(({ title, subtitle, href, image }) => (
+            <Link
+              key={href}
+              href={href}
+              style={{ textDecoration: 'none', display: 'block' }}
+            >
+              <div className="card" style={{
+                position: 'relative', height: '360px',
+                borderRadius: '16px', overflow: 'hidden',
+              }}>
+                <img
+                  src={image}
+                  alt={title}
+                  style={{
+                    position: 'absolute', inset: 0,
+                    width: '100%', height: '100%', objectFit: 'cover',
+                    transition: 'transform 0.5s ease',
+                  }}
+                  className="card-img"
+                />
+                {/* gradient overlay */}
+                <div style={{
+                  position: 'absolute', inset: 0,
+                  background: 'linear-gradient(to top, rgba(20,10,5,0.75) 0%, rgba(20,10,5,0.1) 55%)',
+                  transition: 'opacity 0.3s',
+                }} />
+                {/* text */}
+                <div style={{
+                  position: 'absolute', bottom: 0, left: 0, right: 0,
+                  padding: '24px',
+                  zIndex: 2,
+                }}>
+                  <div style={{
+                    display: 'inline-block',
+                    background: 'var(--orange)',
+                    color: '#fff',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    padding: '4px 10px',
+                    borderRadius: '4px',
+                    marginBottom: '8px',
+                  }}>
+                    {title}
+                  </div>
+                  <p style={{
+                    color: 'rgba(255,255,255,0.85)', fontSize: '14px',
+                    margin: 0, lineHeight: 1.4,
+                  }}>
+                    {subtitle}
+                  </p>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
     </div>
-  );
+  )
 }
